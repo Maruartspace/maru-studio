@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f5f7">
-<link rel="icon" href="./favicon.ico" type="image/x-icon" sizes="16x16 24x24 32x32 48x48 64x64 128x128">
+<link rel="icon" href="./favicon.ico?v=eq1" type="image/x-icon" sizes="16x16 24x24 32x32 48x48 64x64 128x128">
 <title>MARU — Creative Studio</title>
 <meta id="summary" name="description" content="Visual campaigns, product CGI and interactive websites by MARU.">
 <style>
@@ -1401,7 +1401,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #featureGrid button:active{scale:1}
 #featureGrid .campaignCover{display:block;position:relative;overflow:hidden;isolation:isolate;width:100%;aspect-ratio:760/538;background:#1f1f22}
 #featureGrid .flagship{grid-column:1/-1}
-#featureGrid .flagship .campaignCover{aspect-ratio:1580/592;background:#060b19}
+#featureGrid .flagship .campaignCover{aspect-ratio:16/9;background:#02060a}
 #featureGrid canvas,#featureGrid img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.15,.55,.3,1)}
 #featureGrid .portraitLead{display:none}
 #featureGrid .flagship .campaignCover:before{content:'';position:absolute;inset:-10% -30%;background:linear-gradient(112deg,transparent 37%,#b4d7ff21 44%,#ffffff04 47%,#c2d8fa10 49%,transparent 53%);z-index:2;animation:swimshine 13s ease-in-out infinite;mix-blend-mode:screen;pointer-events:none}
@@ -1444,10 +1444,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .seaGrid figcaption{text-align:center;font:clamp(25px,2.63vw,50px)/1.15 Poiret24,Jost24,sans-serif;margin-top:.4em}
 .seaStories{background:#121c2c;padding:clamp(22px,4vw,72px);gap:clamp(22px,3vw,52px)}
 .seaStories canvas{aspect-ratio:9/16}
-.mdDevices{display:grid;grid-template-columns:3fr 1fr;gap:5%;align-items:center;justify-items:center;background:radial-gradient(ellipse at 63% 100%,#848e9c,#232d3c 75%);padding:6% 6% 7%}
-.mdDevices canvas{border:3px solid #bac2c8;box-shadow:0 28px 34px #03051039;overflow:hidden}
-.mdDevices .desktopDevice{border-radius:1vw;aspect-ratio:1010/615}
-.mdDevices .mobileDevice{border-radius:2.1vw;aspect-ratio:390/762}
+.mdDevices{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:5%;align-items:center;justify-items:center;background:radial-gradient(ellipse at 63% 100%,#848e9c,#232d3c 75%);padding:6% 6% 7%}
+.mdDevices canvas{min-width:0;object-fit:contain;border:3px solid #bac2c8;box-shadow:0 28px 34px #03051039;overflow:hidden}
+.mdDevices .desktopDevice{border-radius:1vw;aspect-ratio:auto 1030/654}
+.mdDevices .mobileDevice{border-radius:2.1vw;aspect-ratio:auto 432/859}
 .caseEnd{display:flex;gap:25px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:clamp(38px,4.1vw,77px)}
 #casebook[data-case=tide] .inkBtn{color:#111622;background:#f6f7fa}
 #heroArea .toneBtn{display:flex;align-items:center;justify-content:center;gap:8px;min-width:34px;min-height:44px;font-size:clamp(14px,1.1vw,21px)}
@@ -1473,7 +1473,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #featureGrid{grid-template-columns:minmax(0,1fr);gap:26px}
  #featureGrid .flagship .desktopLead{display:none}
  #featureGrid .flagship .portraitLead{display:block}
- #featureGrid .flagship .campaignCover{aspect-ratio:620/820}
+ #featureGrid .flagship .campaignCover{aspect-ratio:4/5}
  #featureGrid .feature{display:grid;grid-template-columns:45% minmax(0,1fr);gap:4.2vw;align-items:center}
  #featureGrid .featureCaption{display:flex;align-items:baseline;flex-direction:column;padding:0}
  #featureGrid .featureCaption span{font-size:14px}
@@ -1485,7 +1485,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #casePage .seaStories{padding:7.8%}
  #caseMast span{font-size:14px}
  #caseMast #nextCase{font-size:14px}
- #casePage .mdDevices{grid-template-columns:1fr;gap:24px;padding:8% 5%}
+ #casePage .mdDevices{grid-template-columns:minmax(0,1fr);gap:24px;padding:8% 5%}
  .mdDevices .mobileDevice{width:60%;border-radius:22px}
  .mdDevices .desktopDevice{border-radius:8px}
  #heroArea #transport22{gap:4px}
@@ -1519,7 +1519,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @font-face{font-family:Rye24;font-style:normal;font-weight:400;font-display:swap;src:url(style18.woff2) format("woff2")}
 #portfolio{padding-top:0}#workBar{border-top:none}
 #featured{border-top:1px solid var(--edgeColor)}
-#featureGrid .flagship .campaignCover{aspect-ratio:1700/727;background:#02060a}
 #casebook[data-case=tide]{--base:#eaf6f4;--minor:#b2cacc;--paper:#02060a;font-family:Jost24,sans-serif;font-style:normal;font-weight:400;letter-spacing:0;font-synthesis:none}
 #casebook[data-case=tide] #caseName span{display:block;white-space:nowrap}
 #casebook[data-case=tide] #caseName span+span{padding-left:.9em}
@@ -1548,7 +1547,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #webIndex .siteCase:hover h3,#siteArchive:hover{color:#c50060}
 .webPrinting{display:block;width:100%;height:100%;object-fit:contain}
 @media(max-width:720px){
- #featureGrid .flagship .campaignCover{aspect-ratio:730/1030}
  #webIndex{grid-template-columns:minmax(0,1fr)}
  #webIndex .siteText em{white-space:normal;text-align:right;font-size:13px}
  #alsoWeb h2{font-size:clamp(26px,7vw,39px);max-width:60%}
@@ -1567,7 +1565,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #featureGrid [data-id="web3"] .campaignCover .pedraOriginal{object-fit:contain;transform:none;width:100%;height:auto}
 #gallery [data-id="web7"] .siteCover,#webIndex [data-id="web7"] .siteCover{aspect-ratio:1600/686;height:auto;line-height:0}
 #gallery [data-id="web7"] .siteCover img,#webIndex [data-id="web7"] .siteCover img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
-#featureGrid .flagship .campaignCover canvas.seaHero25{display:block;animation:none;transform:none;transition:none}
+#featureGrid .flagship .campaignCover canvas.seaHero25{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;animation:none;transform:none;transition:none}
 </style><style>#gallery .artCase[data-id=pick2] .picture{aspect-ratio:4/5}#gallery .artCase[data-id=pick2] .picture img.frameImage{object-fit:cover;object-position:50% 50%;transform:none!important}#gallery .picture .beautyPrint{width:100%;height:auto;display:block;aspect-ratio:4/5}</style>
 <style>#gallery[data-filter=editorial]{grid-template-columns:1fr;gap:clamp(54px,7vw,120px)}
 #gallery .editHeading{display:flex;align-items:end;gap:4vw;margin-bottom:clamp(14px,1.8vw,40px)}
@@ -1824,8 +1822,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .moviePair{display:grid;grid-template-columns:minmax(0,256fr) minmax(0,81fr);gap:1.6vw;align-items:start}
 .moviePair img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 #cherryPlay img{aspect-ratio:9/16}
-.captionFilm{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px}
-.captionFilm strong,.captionFilm small{display:block;font:500 clamp(20px,1.8vw,40px)/1.07 Arial,sans-serif;letter-spacing:-.045em}
+.captionFilm{--film-title-size:clamp(20px,1.8vw,40px);display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px}
+.captionFilm strong,.captionFilm small{display:block;font:500 var(--film-title-size)/1.07 Arial,sans-serif;letter-spacing:-.045em}
+#zPlay .captionFilm strong{font-size:calc(var(--film-title-size) * 1.38);line-height:calc(var(--film-title-size) * 1.07)}
 .captionFilm small{font-size:clamp(14px,1.12vw,22px);color:#ccc;letter-spacing:-.02em;margin-top:6px}
 #films .playBadge32{font-size:15px;min-height:44px;padding:10px 15px}
 #orderFilms{background:none;color:white;margin-top:30px;font-size:17px;padding:12px 0}
@@ -1850,7 +1849,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  .moviePair{grid-template-columns:100%;gap:24px}
  #films #cherryPlay{display:grid;grid-template-columns:45% 1fr;gap:6%;border-top:1px solid #414145;padding-top:24px;align-items:center}
  #cherryPlay .captionFilm{flex-direction:column;align-items:flex-start;margin:0;gap:20px}
- .captionFilm strong{font-size:clamp(24px,7vw,39px)}
+ .captionFilm{--film-title-size:clamp(24px,7vw,39px)}
  #cherryPlay img{aspect-ratio:3/4;object-position:center 36%}
 }
 @media(max-width:720px){
@@ -1875,6 +1874,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #studioRights span { display: inline-block; }
 @media (max-width: 420px) {
   #studioRights span { display: block; }
+}
+</style>
+<style id="maru-editorial-mobile">
+@media (max-width:720px){
+ #seriesIndex{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,8vw,40px)}
+ #seriesIndex .indexEntry,#seriesIndex .indexEntry:last-child{
+  display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;
+  gap:11px 12px;align-items:center;padding:0;border:0
+ }
+ #seriesIndex .indexEntry img{
+  grid-column:1/-1;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;
+  display:block;margin:0
+ }
+ #seriesIndex [data-id=otherForms] img{object-position:center 41%}
+ #seriesIndex [data-id=ageless] img{object-position:center 44.5%}
+ #seriesIndex [data-id=birds] img{object-position:center 53%}
+ #seriesIndex .entryTitle{font-size:clamp(20px,6.15vw,34px);line-height:1.13;letter-spacing:-.042em}
+ #seriesIndex .entryNote{display:block;font-size:clamp(13px,3.59vw,17px);margin:0}
+ #seriesIndex .entryArrow{margin:0;font-size:clamp(19px,5.5vw,25px)}
+ #viewer[data-series=true] #viewArt{
+  width:calc(100% + 32px);margin-inline:-16px;display:block;
+  height:auto;max-height:none;min-height:0
+ }
+ #viewer[data-series=true] #viewArt>img{
+  width:100%;height:auto;max-height:80vh;max-height:80svh;object-fit:contain
+ }
+ #viewer[data-series=true] .editTray{gap:clamp(5px,2vw,10px)}
+ #viewer[data-series=true] .editTray button{width:min(17%,70px)}
+}
+@media (max-width:350px){
+ #seriesIndex .indexEntry,#seriesIndex .indexEntry:last-child{column-gap:8px}
 }
 </style>
 </head>
@@ -2451,9 +2481,9 @@ es:{
  services:['Campaña visual','Moda y prueba virtual','CGI y vídeo de producto','Sitio web interactivo','Diseño de animación','Chatbots con IA','Infografías de producto']
 }};
 Object.assign(words.en,{
- contact:'Contact',projects:'Work',categories:'Categories',previous:'Previous',nextProject:'Next',ask:'Describe your project',brief:'Add the idea, format and date. A link to a product, sketch or reference is welcome.',idea:'What do you have in mind?',cta:'Start a project',like:'Start a similar project',introProfile:'MARU is a creative studio for people, independent creators and companies. From a single product photo to a campaign, a presentation or a website.',concepts:'The portfolio includes original concepts, AI-assisted imagery and interactive demos. Product specifications in the designs are illustrative.',intro:'Art direction, product imagery, advertising, presentation design and websites.',resume:'Resume',play:'Resume',start:'Back to top',scenes:'Scenes',timeline:'Move through the scenes',pick:'Choose a product',sound:'Sound',services:['Campaign imagery','Fashion and virtual fitting','Product CGI','Website','Advertising video','Digital assistant','Product infographics','Presentation','Other project']});
+ contact:'Contact',projects:'Work',categories:'Categories',previous:'Previous',nextProject:'Next',ask:'Describe your project',brief:'Add the idea, format and date. A link to a product, sketch or reference is welcome.',idea:'What do you have in mind?',cta:'Start a project',like:'Start a similar project',introProfile:'MARU is a creative studio for people, independent creators and companies. From a single product photo to a campaign, a presentation or a website.',concepts:'The portfolio includes original concepts, AI-assisted imagery and interactive demos. Product specifications in the designs are illustrative.',intro:'Art direction, product imagery, advertising, presentation design and websites.',resume:'Resume',play:'Resume',start:'Back to top',scenes:'Scenes',timeline:'Move through the scenes',pick:'Choose a product',sound:'Sound',services:['Campaign imagery','Fashion and virtual fitting','Product CGI','Website','Campaign film','Digital assistant','Product infographics','Presentation','Other project']});
 Object.assign(words.es,{
- contact:'Contacto',projects:'Proyectos',categories:'Categorías',previous:'Anterior',nextProject:'Siguiente',ask:'Describe tu proyecto',brief:'Añade la idea, el formato y la fecha. Puedes incluir un enlace al producto, un boceto o una referencia.',idea:'¿Qué tienes en mente?',cta:'Iniciar un proyecto',like:'Pedir algo similar',introProfile:'MARU es un estudio creativo para particulares, profesionales independientes y empresas. Desde una foto de producto hasta una campaña, una presentación o un sitio web.',concepts:'El portafolio incluye conceptos originales, imágenes creadas con ayuda de IA y demos interactivas. Las especificaciones de producto son ilustrativas.',intro:'Dirección de arte, imagen de producto, publicidad, diseño de presentaciones y sitios web.',resume:'Continuar',play:'Continuar',start:'Volver arriba',scenes:'Escenas',timeline:'Recorrer las escenas',pick:'Elige un producto',services:['Imagen de campaña','Moda y prueba virtual','CGI de producto','Sitio web','Vídeo publicitario','Asistente digital','Infografías de producto','Presentación','Otro proyecto']});
+ contact:'Contacto',projects:'Proyectos',categories:'Categorías',previous:'Anterior',nextProject:'Siguiente',ask:'Describe tu proyecto',brief:'Añade la idea, el formato y la fecha. Puedes incluir un enlace al producto, un boceto o una referencia.',idea:'¿Qué tienes en mente?',cta:'Iniciar un proyecto',like:'Pedir algo similar',introProfile:'MARU es un estudio creativo para particulares, profesionales independientes y empresas. Desde una foto de producto hasta una campaña, una presentación o un sitio web.',concepts:'El portafolio incluye conceptos originales, imágenes creadas con ayuda de IA y demos interactivas. Las especificaciones de producto son ilustrativas.',intro:'Dirección de arte, imagen de producto, publicidad, diseño de presentaciones y sitios web.',resume:'Continuar',play:'Continuar',start:'Volver arriba',scenes:'Escenas',timeline:'Recorrer las escenas',pick:'Elige un producto',services:['Imagen de campaña','Moda y prueba virtual','CGI de producto','Sitio web','Película publicitaria','Asistente digital','Infografías de producto','Presentación','Otro proyecto']});
 
 Object.assign(words.en,{cases:'Projects',selected:'Selected projects',toGallery:'All work',again:'Replay reflections',projects:'Gallery'});
 Object.assign(words.es,{cases:'Proyectos',selected:'Proyectos destacados',toGallery:'Ver galería',again:'Repetir reflejos',projects:'Galería'});
@@ -2462,17 +2492,15 @@ Object.assign(words.en,{otherSites:'More websites',siteList:'All websites & chat
 Object.assign(words.es,{otherSites:'Más sitios web',siteList:'Todas las webs y chats'});
 words.en.scentWord='Fragrance';words.es.scentWord='Perfume';
 Object.assign(words.en,{
- filmsLink:'Films',filmHeading:'Campaign films',filmPlay:'Watch film',filmNote:'Lipstick campaign · Art direction, editing and sound design',
+ filmsLink:'Films',filmHeading:'Campaign films',filmPlay:'Watch film',filmNote:'Lipstick campaign',zNote:'Fragrance campaign',
  filmDescription:'A woman walks through a gallery of sculptures. She lifts a glass dome and opens a cherry-shaped lipstick. A kiss appears on a marble cheek. Footsteps, an alarm, then silence.',
  filmBrief:'Commission a film',filmError:'This player could not load the film.',filmFile:'Open MP4'
 });
 Object.assign(words.es,{
- filmsLink:'Vídeos',filmHeading:'Cine publicitario',filmPlay:'Ver vídeo',filmNote:'Campaña de labial · Dirección de arte, montaje y diseño sonoro',
+ filmsLink:'Spots',filmHeading:'Películas publicitarias',filmPlay:'Ver spot',filmNote:'Campaña de labial',zNote:'Campaña de perfume',
  filmDescription:'Una mujer recorre una galería de esculturas. Levanta una campana de cristal y abre un labial en forma de cereza. Aparece un beso en una mejilla de mármol. Se oyen pasos, una alarma y después silencio.',
- filmBrief:'Encargar un vídeo',filmError:'No se ha podido cargar el vídeo en este reproductor.',filmFile:'Abrir MP4'
+ filmBrief:'Encargar un spot',filmError:'No se ha podido cargar el spot en este reproductor.',filmFile:'Abrir MP4'
 });
-Object.assign(words.en,{filmNote:'Lipstick film',zNote:'Fragrance film'});
-Object.assign(words.es,{filmNote:'Campaña de labial',zNote:'Campaña de perfume'});
 words.en.productLink='Portfolio';words.es.productLink='Portafolio';
 words.en.rights='All rights reserved.';
 words.es.rights='Todos los derechos reservados.';
@@ -3495,40 +3523,34 @@ function webPlate(cv,img,id,es){
  place(img)
 }
 const mdlTypography=['Poiret24','Jost24','Rye24'];
-function oceanLead(cv,img,es,phone,px,proof=false,master=false){
- const W=phone?730:1700,H=phone?1030:master?956.25:727;
- const target=px||(phone?1460:3400),ratio=target/W;
- const {g,fill,place,shade,type}=painter24(cv,target,Math.round(H*ratio)),water='#02060a',white='#eaf6f4',aqua='#9ff3ea';
+function oceanLead(cv,img,es,phone,px){
+ const W=phone?760:1728,H=phone?950:972,step=phone?4:16;
+ const target=Math.ceil((px||2*W)/step)*step,ratio=target/W;
+ const {g,fill,shade,type}=painter24(cv,target,Math.round(H*ratio)),water='#02060a',white='#eaf6f4',aqua='#9ff3ea';
  g.scale(ratio,ratio);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
  g.fillStyle=water;g.fillRect(0,0,W,H);
  const imW=img.naturalWidth||img.width,imH=img.naturalHeight||img.height;
- if(phone){
-  const sw=proof?713:538,x=(W-sw)/2,y=proof?-92:-84;
-  g.drawImage(img,x,y,sw,sw*imH/imW);
-  fill(shade([[0,water],[.12,'#02060a00'],[.93,'#02060a00'],[1,water]],x,0,x+sw,0),x-2,0,sw+4,H);
-  fill(shade([[0,'#02060a00'],[1,water]],0,470,0,677),0,465,W,H-465)
- }else{
-  const sw=proof?890:master?865:742,x=proof?807:master?822:879,y=proof?-91:master?-121:-113;
-  g.drawImage(img,x,y,sw,sw*imH/imW);
-  fill(shade([[0,water],[.08,'#02060a10'],[.94,'#02060a00'],[1,water]],x,0,x+sw,0),x-2,0,sw+4,H)
- }
+ const sw=phone?424:592,x=phone?300:954,top=phone?-56:-73,sh=sw*imH/imW;
+ g.drawImage(img,x,top,sw,sh);
+ fill(shade([[0,water],[.079,'#02060a00'],[.93,'#02060a00'],[1,water]],x,0,x+sw,0),x-2,0,sw+4,H);
+ fill(shade([[0,'#02060a00'],[1,water]],0,top+sh*.94,0,top+sh),x-2,top+sh*.94,sw+4,sh*.06+2);
  const sheen=g.createRadialGradient(W*.32,-40,1,W*.34,-90,W*.62);
  sheen.addColorStop(0,'#9ff3ea1e');sheen.addColorStop(1,'#9ff3ea00');fill(sheen);
  let seed=139;
  function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
  for(let i=0;i<364;i++){g.beginPath();g.fillStyle='rgba(215,246,252,'+random()*.42+')';g.arc(random()*W,random()*H,.2+random()**3*1.6,0,6.3);g.fill()}
- const left=phone?51:83,ey=phone?543:master?214:102,sz=phone?152:206;
+ const left=phone?48:91,ey=phone?88:207,sz=phone?104:206;
  const sky=shade([[0,'#fff'],[.52,aqua],[1,'#fff']],left,ey,W*.66,ey+267);
  g.fillStyle=aqua;g.shadowColor=aqua;g.shadowBlur=14;g.beginPath();g.arc(left+5,ey-7,5,0,6.29);g.fill();g.shadowBlur=0;
  type(es?'OCÉANO Y JOYAS':'OCEAN & JEWELS',left+26,ey,phone?20:21,'Jost24','#dbe9e9','left',609,4);
- const y=ey+sz*1.025;
+ const y=phone?588:ey+sz*1.025;
  type('MAR DE',left-5,y,sz,'Poiret24',sky,'left',W*.95);
  type('LUZ',left+sz*.9-4,y+sz*.98,sz,'Poiret24',sky,'left',W);
- type('LAB',left+sz*2.63,y+sz*.365,sz*.113,'Jost24',white,'left',173,sz*.032);
+ type('LAB',left+sz*2.63,y+sz*.365,phone?18:sz*.113,'Jost24',white,'left',173,sz*.032);
  const desc=es?'Producción visual y dirección de arte para alta joyería.':'Visual production & art direction for luxury jewellery.';
- type(desc,left,phone?925:master?712:600,phone?25:29,'Jost24',white,'left',phone?630:785);
+ type(desc,left,phone?804:723,phone?28:30,'Jost24',white,'left',phone?665:785);
  const lab=es?'Ver proyecto':'View case study';
- type(lab,left,phone?985:master?779:667,phone?25:26,'Jost24',aqua,'left',440,.6,true)
+ type(lab,left,phone?878:796,phone?30:27,'Jost24',aqua,'left',440,.6,true)
 }
 function oceanScreen(cv,img,es,phone){
  const W=phone?432:1030,H=phone?859:654;
@@ -3554,8 +3576,8 @@ function oceanScreen(cv,img,es,phone){
  type(es?'Iniciar un proyecto':'Start a project',968,589,17,'Jost24',white,'right',W,0,true);
 }
 function leadArt(canvas,img,id,es,compact=false,factor=1){
- const g=canvas.getContext('2d'),wide=id==='tide',port=wide&&compact;
- const W=wide?(port?620:1580):760,H=wide?(port?820:592):538;
+ if(id==='tide')return oceanLead(canvas,img,es,compact);
+ const g=canvas.getContext('2d'),W=760,H=538;
  canvas.width=W*factor;canvas.height=H*factor;g.scale(factor,factor);
  const tr=(a,b)=>es?b:a;
  function box(x,y,a,h,col){g.fillStyle=col;g.fillRect(x,y,a,h)}
@@ -3563,7 +3585,7 @@ function leadArt(canvas,img,id,es,compact=false,factor=1){
   g.save();g.font=sz+'px M23'+font;g.letterSpacing=spacing+'px';g.textAlign=anchor;g.fillStyle=col;
   const n=g.measureText(str).width;g.translate(x,y);if(n>max)g.scale(max/n,1);g.fillText(str,0,0);g.restore()
  }
- if(wide){oceanLead(canvas,img,es,compact);return}else if(id==='web4'){
+ if(id==='web4'){
   box(0,0,W,H,'#ff590b');tx('BIG BLOCK',16,167,198,'Tape','#1a1620',726,-4);
   g.save();g.translate(381,320);g.rotate(-.047);g.scale(.954,.94);
   box(-281,-146,570,311,'#201612');
@@ -4116,7 +4138,7 @@ function installFilms32(){
   {id:'zPlay',name:'Z',src:'z',poster:'valley'},
   {id:'cherryPlay',name:'Forbidden Cherry',src:'cherry',poster:'cherry32',layout:'portrait'}
  ];
- $('orderFilms').onclick=()=>order(4,txt('Campaign film','Vídeo publicitario'));
+ $('orderFilms').onclick=()=>order(4);
  let active=null;
  function watch(item){
   if(screen.open)return;
@@ -4151,7 +4173,7 @@ function installFilms32(){
  $('filmBrief32').onclick=()=>{
   const title=active?.name;
   if(!title)return;
-  close();order(4,title+' · '+txt('Campaign film','Vídeo publicitario'))
+  close();order(4,txt('Reference','Referencia')+' — '+title)
  };
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)v.pause()});
  window.addEventListener('pagehide',()=>{if(active)v.pause()});
