@@ -1880,34 +1880,65 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 </style>
 <style id="maru-editorial-mobile">
-@media (max-width:720px){
- #seriesIndex{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,8vw,40px)}
- #seriesIndex .indexEntry,#seriesIndex .indexEntry:last-child{
-  display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;
-  gap:11px 12px;align-items:center;padding:0;border:0
+/* Full-width covers and a scrollable strip of photographs, only for Editorial. */
+@media (max-width:720px), (max-width:1024px) and (pointer:coarse){
+ #editorials28{display:block;padding:34px 0}
+ #editorials28 .sectionLead{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding-inline:var(--pad);margin:0 0 22px
  }
- #seriesIndex .indexEntry img{
-  grid-column:1/-1;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;
-  display:block;margin:0
+ #editorialNote{margin:0}
+ #editorials28 #seriesIndex{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,9vw,54px);width:100%}
+ #editorials28 #seriesIndex .indexEntry{
+  display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;
+  gap:13px 12px;align-items:center;width:100%;min-width:0;padding:0;border:0;
+  -webkit-appearance:none;appearance:none
+ }
+ #editorials28 #seriesIndex .indexEntry>img{
+  display:block;grid-column:1/-1;grid-row:1;width:100%;height:auto;
+  aspect-ratio:4/5;object-fit:cover;margin:0;background:#eee
  }
  #seriesIndex [data-id=otherForms] img{object-position:center 41%}
  #seriesIndex [data-id=ageless] img{object-position:center 44.5%}
  #seriesIndex [data-id=birds] img{object-position:center 53%}
- #seriesIndex .entryTitle{font-size:clamp(20px,6.15vw,34px);line-height:1.13;letter-spacing:-.042em}
+ #seriesIndex .entryTitle{padding-left:var(--pad);font-size:clamp(20px,6.15vw,34px);line-height:1.13;letter-spacing:-.042em}
  #seriesIndex .entryNote{display:block;font-size:clamp(13px,3.59vw,17px);margin:0}
- #seriesIndex .entryArrow{margin:0;font-size:clamp(19px,5.5vw,25px)}
+ #seriesIndex .entryArrow{margin:0 var(--pad) 0 0;font-size:clamp(19px,5.5vw,25px)}
+ #viewer[data-series=true] .editTray{
+  display:flex;align-items:flex-start;gap:10px;width:100%;max-width:100%;
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+  margin:18px 0 10px;padding-bottom:4px;scrollbar-width:thin
+ }
+ #viewer[data-series=true] .editTray button{
+  flex:0 0 min(41%,202px);width:min(41%,202px);min-width:0;scroll-snap-align:center
+ }
+ #viewer[data-series=true] .editTray button:focus-visible{outline-offset:-3px}
+ #viewer[data-series=true] .editTray img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;opacity:.85}
+ #viewer[data-series=true] .editTray button[aria-pressed=true] img{opacity:1}
+}
+@media (max-width:720px) and (orientation:portrait), (max-width:1024px) and (orientation:portrait) and (pointer:coarse){
+ #viewer[data-series=true]{width:100%;height:100dvh;padding-inline:0;overflow-x:hidden}
+ #viewer[data-series=true] :is(.viewTop,#viewText,#viewFoot){padding-inline:var(--pad)}
+ #viewer[data-series=true] #viewMain{display:flex;flex-direction:column;align-items:stretch;gap:16px;flex:none;min-height:auto}
  #viewer[data-series=true] #viewArt{
-  width:calc(100% + 32px);margin-inline:-16px;display:block;
-  height:auto;max-height:none;min-height:0
+  display:block;width:100%;height:auto;max-height:none;min-height:0;margin:0;flex:none
  }
- #viewer[data-series=true] #viewArt>img{
-  width:100%;height:auto;max-height:80vh;max-height:80svh;object-fit:contain
- }
- #viewer[data-series=true] .editTray{gap:clamp(5px,2vw,10px)}
- #viewer[data-series=true] .editTray button{width:min(17%,70px)}
+ #viewer[data-series=true] #viewArt>img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;aspect-ratio:auto 4/5}
+ #viewer[data-series=true]:is([data-case=formHorse],[data-case=formChameleon],[data-case=formCat]) #viewArt>img{aspect-ratio:508/1020}
+ #viewer[data-series=true] #viewText>p{max-width:46ch}
+}
+@media (max-width:1024px) and (orientation:landscape) and (pointer:coarse){
+ #editorials28 #seriesIndex{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-inline:var(--pad)}
+ #editorials28 #seriesIndex .indexEntry{grid-template-columns:minmax(0,1fr) auto;gap:8px 4px;align-self:start}
+ #editorials28 #seriesIndex .entryTitle{font-size:clamp(16px,2.4vw,25px);padding:0}
+ #editorials28 #seriesIndex .entryArrow{grid-column:2;grid-row:2;margin:0;font-size:18px}
+ #editorials28 #seriesIndex .entryNote{grid-column:1/-1;font-size:13px}
+ #viewer[data-series=true] #viewMain{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:3vw;flex:1;min-height:0}
+ #viewer[data-series=true] #viewArt{height:100%;max-height:100%}
+ #viewer[data-series=true] #viewText{align-self:stretch;overflow-y:auto;min-height:0}
 }
 @media (max-width:350px){
- #seriesIndex .indexEntry,#seriesIndex .indexEntry:last-child{column-gap:8px}
+ #editorials28 #seriesIndex .indexEntry{column-gap:8px}
 }
 </style>
 <style>
@@ -2532,7 +2563,7 @@ Object.assign(words.en,{otherSites:'More websites',siteList:'All websites & chat
 Object.assign(words.es,{otherSites:'Más sitios web',siteList:'Todas las webs y chats'});
 words.en.scentWord='Fragrance';words.es.scentWord='Perfume';
 Object.assign(words.en,{
- filmsLink:'Films',filmHeading:'Campaign films',filmPlay:'Watch film',filmNote:'Lipstick campaign',zNote:'Fragrance campaign',
+ filmsLink:'Films',filmHeading:'Campaign films',filmPlay:'Watch film',filmNote:'Lipstick film',zNote:'Fragrance film',
  filmDescription:'A woman walks through a gallery of sculptures. She lifts a glass dome and opens a cherry-shaped lipstick. A kiss appears on a marble cheek. Footsteps, an alarm, then silence.',
  filmBrief:'Commission a film',filmError:'This player could not load the film.',filmFile:'Open MP4'
 });
@@ -3181,7 +3212,12 @@ function seriesNav26(p,a,choices){
   const b=action('',()=>{current=q;paintViewer();viewer.scrollTop=0});
   const thumb=imageOf(assets.portfolio[q.key],'');if(q.key==='newfashion3')thumb.className='mono27';b.append(thumb);label(b,loc(q));pressed(b,p===q);tray.append(b)
  }
- choices.append(tray)
+ choices.append(tray);
+ if(tray.scrollWidth>tray.clientWidth){
+  const selected=tray.children[viewList.indexOf(p)];
+  const bounds=selected.getBoundingClientRect();
+  tray.scrollLeft+=bounds.left-tray.getBoundingClientRect().left+(bounds.width-tray.clientWidth)/2
+ }
 }
 
 editorials.birds=birds27;
